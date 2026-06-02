@@ -83,13 +83,13 @@ def fitness_fn(x: float) -> float:
 def main() -> None:
 
     #Parameters to tune
-    iters = 500
-    dim = 15 # Change as per your fitness_fn
-    n_particles = 15000
+    iters = 5000
+    dim = 20 # Change as per your fitness_fn
+    n_particles = 30000
     inertia = 0.7
     cog_coefficient = 1.5
     soc_coefficient = 1.5
-    bounds = (-10, 10)
+    bounds = (-1000, 1000)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     g_best, g_best_cost = PSO(
