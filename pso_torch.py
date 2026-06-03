@@ -31,7 +31,7 @@ class PSO:
         self.seed = 42
 
 
-    def run(self) -> tuple[float, list[float]]:
+    def run(self) -> tuple[torch.Tensor, torch.Tensor]:
         g = torch.Generator(device=self.device).manual_seed(self.seed)
         low, high = self.bounds
 
@@ -72,7 +72,7 @@ class PSO:
 
 
 
-def fitness_fn(x: float) -> float:
+def fitness_fn(x: torch.Tensor) -> torch.Tensor:
     '''
     Write your own fitness function. Here rastrigin function is used
     '''
